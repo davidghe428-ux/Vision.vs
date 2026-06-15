@@ -1,3 +1,9 @@
+local Players = game:GetService("Players")
+-- This ensures the script waits for the LocalPlayer to be fully loaded
+local LP = Players.LocalPlayer or Players:GetPropertyChangedSignal("LocalPlayer"):Wait() 
+
+-- Wait specifically for the PlayerGui to exist before proceeding
+LP:WaitForChild("PlayerGui") 
 -- ================= PANNEAU MOBILE (Functional) =================
 local function createMobilePanel()
     local panel = Instance.new("ScreenGui")
